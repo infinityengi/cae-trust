@@ -1,0 +1,286 @@
+{
+ "n_requested": 3,
+ "n_done": 3,
+ "n_pass": 3,
+ "rows": [
+  {
+   "name": "airFoil2D_SST_31.468_13.713_3.339_3.51_6.993",
+   "family": "naca4",
+   "aoa_deg": 13.713,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 40000,
+   "n_proc": 16,
+   "cl": 1.6209937280994156,
+   "cd": 0.029231411051106312,
+   "cl_ref": 1.6203531707736778,
+   "cd_ref": 0.02925499367162278,
+   "dcl_abs": 0.0006405573257377561,
+   "dcd_rel": 0.0008061058149995181,
+   "pass": true,
+   "wall_s": 2119.0464998814277,
+   "s_per_iter": 0.05191925,
+   "final_residuals": {
+    "Ux": 1.40601e-07,
+    "Uy": 4.33703e-08,
+    "p": 9.95984e-10,
+    "omega": 1.70042e-12,
+    "k": 1.77023e-07
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:5ffd6e4ebc4d9567e062bf2f0bb898402d3cd42181df8e8fb0d66730b86c581e",
+   "image_source": "sha256:5253d04cbebc54d8f26fe544d5458cb482a5da747526b98dfcf298d2394f3d11",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 2030436.1145780226,
+    "aoa": 13.713,
+    "digits": [
+     3.339,
+     3.51,
+     6.993
+    ],
+    "n_iter": 40000
+   },
+   "host": {
+    "machine": "unknown",
+    "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "cpu_model": "AMD Ryzen Threadripper PRO 5965WX 24-Cores",
+    "cpu_physical": 24,
+    "cpu_logical": 48,
+    "cpu_affinity": 48,
+    "ram_gb": 125.6,
+    "gpus": [
+     {
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "memory_gb": 48.0,
+      "driver": "570.211.01"
+     }
+    ],
+    "docker": {
+     "ncpu": 48,
+     "mem_gb": 125.6
+    }
+   },
+   "resources": {
+    "wall_s": 2119.0464998814277,
+    "cpu_user_s": 33098.430947999994,
+    "cpu_sys_s": 224.679317,
+    "max_rss_mb": 510.61328125,
+    "started_at": "2026-12-30T19:20:25.473556+00:00",
+    "ended_at": "2026-12-30T19:55:44.520031+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null,
+   "deferred_in_runs": 8
+  },
+  {
+   "name": "airFoil2D_SST_40.386_12.852_6.446_2.175_5.908",
+   "family": "naca4",
+   "aoa_deg": 12.852,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 40000,
+   "n_proc": 16,
+   "cl": 1.835917635515013,
+   "cd": 0.02532447215273266,
+   "cl_ref": 1.8354005370278559,
+   "cd_ref": 0.025333411624765902,
+   "dcl_abs": 0.0005170984871571971,
+   "dcd_rel": 0.00035287280551280414,
+   "pass": true,
+   "wall_s": 2299.6956304321066,
+   "s_per_iter": 0.05623025,
+   "final_residuals": {
+    "Ux": 1.0004e-08,
+    "Uy": 3.87217e-09,
+    "p": 8.32687e-11,
+    "omega": 3.50899e-13,
+    "k": 2.5914e-08
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:5ffd6e4ebc4d9567e062bf2f0bb898402d3cd42181df8e8fb0d66730b86c581e",
+   "image_source": "sha256:5253d04cbebc54d8f26fe544d5458cb482a5da747526b98dfcf298d2394f3d11",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 2605859.6963057085,
+    "aoa": 12.852,
+    "digits": [
+     6.446,
+     2.175,
+     5.908
+    ],
+    "n_iter": 40000
+   },
+   "host": {
+    "machine": "unknown",
+    "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "cpu_model": "AMD Ryzen Threadripper PRO 5965WX 24-Cores",
+    "cpu_physical": 24,
+    "cpu_logical": 48,
+    "cpu_affinity": 48,
+    "ram_gb": 125.6,
+    "gpus": [
+     {
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "memory_gb": 48.0,
+      "driver": "570.211.01"
+     }
+    ],
+    "docker": {
+     "ncpu": 48,
+     "mem_gb": 125.6
+    }
+   },
+   "resources": {
+    "wall_s": 2299.6956304321066,
+    "cpu_user_s": 35868.885221000004,
+    "cpu_sys_s": 218.83601200000004,
+    "max_rss_mb": 536.60546875,
+    "started_at": "2026-12-30T19:55:46.518393+00:00",
+    "ended_at": "2026-12-30T20:34:06.214008+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null,
+   "deferred_in_runs": 2
+  },
+  {
+   "name": "airFoil2D_SST_64.825_12.62_2.925_4.496_6.121",
+   "family": "naca4",
+   "aoa_deg": 12.62,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 40000,
+   "n_proc": 16,
+   "cl": 1.5594562276968735,
+   "cd": 0.0238576703901574,
+   "cl_ref": 1.559084393514589,
+   "cd_ref": 0.023858218898822208,
+   "dcl_abs": 0.0003718341822844806,
+   "dcd_rel": 2.299034421361562e-05,
+   "pass": true,
+   "wall_s": 2046.2643315596506,
+   "s_per_iter": 0.04981275,
+   "final_residuals": {
+    "Ux": 7.38574e-08,
+    "Uy": 1.65582e-08,
+    "p": 3.75984e-10,
+    "omega": 1.4933e-12,
+    "k": 9.84466e-09
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:5ffd6e4ebc4d9567e062bf2f0bb898402d3cd42181df8e8fb0d66730b86c581e",
+   "image_source": "sha256:5253d04cbebc54d8f26fe544d5458cb482a5da747526b98dfcf298d2394f3d11",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 4182757.757961114,
+    "aoa": 12.62,
+    "digits": [
+     2.925,
+     4.496,
+     6.121
+    ],
+    "n_iter": 40000
+   },
+   "host": {
+    "machine": "unknown",
+    "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "cpu_model": "AMD Ryzen Threadripper PRO 5965WX 24-Cores",
+    "cpu_physical": 24,
+    "cpu_logical": 48,
+    "cpu_affinity": 48,
+    "ram_gb": 125.6,
+    "gpus": [
+     {
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "memory_gb": 48.0,
+      "driver": "570.211.01"
+     }
+    ],
+    "docker": {
+     "ncpu": 48,
+     "mem_gb": 125.6
+    }
+   },
+   "resources": {
+    "wall_s": 2046.2643315596506,
+    "cpu_user_s": 31765.844488,
+    "cpu_sys_s": 198.83967299999998,
+    "max_rss_mb": 536.60546875,
+    "started_at": "2026-12-30T20:34:08.242215+00:00",
+    "ended_at": "2026-12-30T21:08:14.506529+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null,
+   "deferred_in_runs": 4
+  }
+ ],
+ "max_dcl_abs": 0.0006405573257377561,
+ "max_dcd_rel": 0.0008061058149995181,
+ "tol_cl_abs": 0.005,
+ "tol_cd_rel": 0.02,
+ "all_pass": true,
+ "complete": true,
+ "projected_wall_min_40k": 33.2085,
+ "host": {
+  "machine": "unknown",
+  "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "cpu_model": "AMD Ryzen Threadripper PRO 5965WX 24-Cores",
+  "cpu_physical": 24,
+  "cpu_logical": 48,
+  "cpu_affinity": 48,
+  "ram_gb": 125.6,
+  "gpus": [
+   {
+    "name": "NVIDIA RTX 6000 Ada Generation",
+    "memory_gb": 48.0,
+    "driver": "570.211.01"
+   }
+  ],
+  "docker": {
+   "ncpu": 48,
+   "mem_gb": 125.6
+  }
+ },
+ "image_digest": "sha256:5ffd6e4ebc4d9567e062bf2f0bb898402d3cd42181df8e8fb0d66730b86c581e",
+ "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab"
+}

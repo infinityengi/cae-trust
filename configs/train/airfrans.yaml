@@ -1,0 +1,19 @@
+# @package _global_
+# TrainConfig defaults; mirrors the reference params.yaml
+defaults:
+  - /model/transolver@_here_
+  - _self_
+
+cache_dir: ???
+names_train: ???
+ckpt_dir: ???
+seed: 0
+epochs: 398
+lr: 1.0e-3
+batch_size: 1
+subsampling: 32000
+lambda_surf: 1.0
+scheduler: onecycle
+amp: false
+device: auto
+ckpt_every: 1

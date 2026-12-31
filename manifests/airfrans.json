@@ -1,0 +1,22 @@
+{
+  "dataset": "airfrans",
+  "family_counts": {
+    "naca4": 489,
+    "naca5": 232,
+    "naca5_reflex": 279
+  },
+  "manifest_sha256": "e23f811b86a7888a67907dffedb8ed075cd44977048413a524052a5561c1075a",
+  "n_samples": 1000,
+  "source_url": "https://data.isir.upmc.fr/extrality/NeurIPS_2022/Dataset.zip",
+  "split_counts": {
+    "aoa_test": 196,
+    "aoa_train": 804,
+    "full_test": 200,
+    "full_train": 800,
+    "reynolds_test": 496,
+    "reynolds_train": 504,
+    "scarce_train": 200
+  },
+  "zip_bytes": 10029067577,
+  "zip_sha256": "6b301d75dee77fc6c7de6e551c44332be4acc84e30b253e9c60cfa756f6c96db"
+}

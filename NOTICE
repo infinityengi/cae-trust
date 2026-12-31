@@ -1,0 +1,9 @@
+cae-trust
+Copyright 2026 cae-trust contributors
+
+Licensed under the Apache License, Version 2.0.
+
+Force-coefficient definition follows airfrans (MIT, Extrality).
+Transolver (Wu et al., ICML 2024, arXiv 2402.02366; github.com/thuml/Transolver, MIT): physics-attention idea only, no code copied.
+
+Barlow and Barlow Semi Condensed fonts (docs/fonts): Copyright 2017 The Barlow Project Authors, SIL Open Font License 1.1.

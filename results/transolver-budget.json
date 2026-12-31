@@ -1,0 +1,46 @@
+{
+  "host": {
+    "machine": "colab",
+    "host_id": "host-g",
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "cpu_physical": 6,
+    "cpu_logical": 12,
+    "cpu_affinity": 12,
+    "ram_gb": 53.0,
+    "gpus": [
+      {
+        "name": "NVIDIA L4",
+        "memory_gb": 22.5,
+        "driver": "580.82.07"
+      }
+    ],
+    "docker": null,
+    "slurm": null
+  },
+  "resources": {
+    "wall_s": 168.17017181099982,
+    "cpu_user_s": 168.08570300000008,
+    "cpu_sys_s": 0.0868420000000043,
+    "max_rss_mb": 36394.53125,
+    "started_at": "2026-12-18T12:40:10.786987+00:00",
+    "ended_at": "2026-12-18T12:42:58.957138+00:00"
+  },
+  "accelerator": "NVIDIA L4 (A100 returned HTTP 503, H100 not entitled)",
+  "epoch_seconds": [
+    167.3659950790002,
+    167.75892090700017,
+    168.06122376899975
+  ],
+  "s_per_epoch": 167.73,
+  "units_per_hour": 2.73,
+  "reference_epochs": 398,
+  "proposed_epochs": 345,
+  "units_per_member": 43.88,
+  "units_total_for_6": 263.29,
+  "units_balance": 377.0,
+  "budget_fraction": 0.7,
+  "units_budget": 263.9,
+  "plan": "Six runs (member 0 doubles as single-model reproduction, plus members 1-4 for five members) at 345 epochs each on Colab L4, ~16.1 h per member, total ~263.3 units (<=70% of 377.00 balance). Excludes session setup/upload overhead (~1.59 units used by the 3-epoch timing run end to end, 378.59 -> 377.00). Reduced schedule rule: E>=30 so launch is allowed."
+}

@@ -1,0 +1,29 @@
+# Primary config for the bracket trust pipeline (eps = relative error on sigma_vm_max).
+seed: 0
+out: results/leaderboard.jsonl
+data:
+  name: bracket-v1
+  path: ${oc.env:HOME}/data/datasets/cae-trust/bracket/v1
+  fractions: [0.5, 0.25, 0.25]
+model:
+  name: mlp
+  hidden: [64, 64]
+  epochs: 3000
+  lr: 0.003
+  weight_decay: 1.0e-5
+uq:
+  members: 5
+calib:
+  score: normalized
+  alpha: 0.1
+gate:
+  eps: 0.05
+  delta: 0.1
+  eta: 0.05
+fallback:
+  workers: 8
+  mesh_size: null
+  refine: null
+  solver: null
+  timeout_s: null
+  image: caetrust-calculix:dev

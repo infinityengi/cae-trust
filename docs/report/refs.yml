@@ -1,0 +1,24 @@
+angelopoulos:
+  type: article
+  title: "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification"
+  author: ["Angelopoulos, Anastasios N.", "Bates, Stephen"]
+  date: 2021
+  serial-number: { arxiv: "2107.07511" }
+ltt:
+  type: article
+  title: "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control"
+  author: ["Angelopoulos, Anastasios N.", "Bates, Stephen", "Candès, Emmanuel J.", "Jordan, Michael I.", "Lei, Lihua"]
+  date: 2021
+  serial-number: { arxiv: "2110.01052" }
+airfrans:
+  type: article
+  title: "AirfRANS: High Fidelity Computational Fluid Dynamics Dataset for Approximating Reynolds-Averaged Navier-Stokes Solutions"
+  author: ["Bonnet, Florent", "Mazari, Jocelyn Ahmed", "Cinnella, Paola", "Gallinari, Patrick"]
+  date: 2022
+  serial-number: { arxiv: "2212.07564" }
+transolver:
+  type: article
+  title: "Transolver: A Fast Transformer Solver for PDEs on General Geometries"
+  author: ["Wu, Haixu", "Luo, Huakun", "Wang, Haowen", "Wang, Jianmin", "Long, Mingsheng"]
+  date: 2024
+  serial-number: { arxiv: "2402.02366" }

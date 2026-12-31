@@ -1,0 +1,44 @@
+{
+  "n_ok": 10,
+  "failed_ids": [],
+  "median_wall_s": 97.19680091199552,
+  "max_wall_s": 433.5501470559975,
+  "max_n_nodes": 318694,
+  "study_solver": "ITERATIVE CHOLESKY",
+  "rel_svm_study_vs_pilot": 0.0,
+  "mesh_sizes": [
+    0.002,
+    0.002,
+    0.002
+  ],
+  "default_mesh_size": 0.002,
+  "svm": [
+    85162049.10693704,
+    86476301.56612916,
+    88111738.93490466
+  ],
+  "u_max": [
+    0.0002462653576720491,
+    0.0002462732995406516,
+    0.00024627589420806096
+  ],
+  "n_nodes": [
+    92487,
+    175493,
+    386858
+  ],
+  "rel_svm_default_vs_finest": 0.03347669520115595,
+  "rel_u_default_vs_finest": 4.2783464641274546e-05,
+  "refine": true,
+  "solver": "ITERATIVE CHOLESKY",
+  "default_refine_size": 0.0006428571428571429,
+  "refine_sizes": [
+    0.0006428571428571429,
+    0.00045456864504849485,
+    0.00032142857142857147
+  ],
+  "rel_svm_default_vs_next": 0.01519783380406373,
+  "observed_order": null,
+  "svm_extrapolated": null,
+  "rel_svm_default_vs_extrapolated": null
+}

@@ -1,0 +1,204 @@
+{
+ "n_requested": 2,
+ "n_done": 2,
+ "n_pass": 1,
+ "rows": [
+  {
+   "name": "airFoil2D_SST_33.012_6.968_1.841_4.84_5.618",
+   "family": "naca4",
+   "aoa_deg": 6.968,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 20000,
+   "n_proc": 16,
+   "cl": 0.9568564800799837,
+   "cd": 0.012296553670520197,
+   "cl_ref": 0.9567072710733117,
+   "cd_ref": 0.0122764588312756,
+   "dcl_abs": 0.0001492090066720353,
+   "dcd_rel": 0.0016368595798491726,
+   "pass": true,
+   "wall_s": 4472.37724862399,
+   "s_per_iter": 0.2049715,
+   "final_residuals": {
+    "Ux": 1.01446e-09,
+    "Uy": 1.97174e-10,
+    "p": 3.52744e-11,
+    "omega": 3.36574e-14,
+    "k": 1.27762e-09
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:60e8ed755ee52ecfb496c876025cbb23b1d07dd570f350bd61257252877e06f2",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 2130060.919488041,
+    "aoa": 6.968,
+    "digits": [
+     1.841,
+     4.84,
+     5.618
+    ],
+    "n_iter": 20000
+   },
+   "host": {
+    "machine": "unknown",
+    "host_id": "host-a",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "cpu_physical": 12,
+    "cpu_logical": 16,
+    "cpu_affinity": 16,
+    "ram_gb": 15.3,
+    "gpus": [
+     {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "memory_gb": 4.0,
+      "driver": "595.99.02"
+     }
+    ],
+    "docker": {
+     "ncpu": 16,
+     "mem_gb": 15.3
+    },
+    "slurm": null
+   },
+   "resources": {
+    "wall_s": 4472.37724862399,
+    "cpu_user_s": 3.3672350000000004,
+    "cpu_sys_s": 0.16491299999999998,
+    "max_rss_mb": 289.5234375,
+    "started_at": "2026-12-15T20:48:48.538577+00:00",
+    "ended_at": "2026-12-15T22:03:20.915810+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null
+  },
+  {
+   "name": "airFoil2D_SST_33.012_6.968_1.841_4.84_5.618",
+   "family": "naca4",
+   "aoa_deg": 6.968,
+   "turbulence": "SA",
+   "recipe_override": true,
+   "n_iter": 20000,
+   "n_proc": 16,
+   "cl": 0.9639585886586677,
+   "cd": 0.012268338731808628,
+   "cl_ref": 0.9567072710733117,
+   "cd_ref": 0.0122764588312756,
+   "dcl_abs": 0.007251317585356021,
+   "dcd_rel": 0.0006614366226101488,
+   "pass": false,
+   "wall_s": 4029.356089768,
+   "s_per_iter": 0.1855545,
+   "final_residuals": {
+    "Ux": 1.05969e-08,
+    "Uy": 2.03234e-09,
+    "p": 1.04772e-09,
+    "nuTilda": 1.97237e-07
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:60e8ed755ee52ecfb496c876025cbb23b1d07dd570f350bd61257252877e06f2",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SA",
+    "reynolds": 2130060.919488041,
+    "aoa": 6.968,
+    "digits": [
+     1.841,
+     4.84,
+     5.618
+    ],
+    "n_iter": 20000
+   },
+   "host": {
+    "machine": "unknown",
+    "host_id": "host-a",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "cpu_physical": 12,
+    "cpu_logical": 16,
+    "cpu_affinity": 16,
+    "ram_gb": 15.3,
+    "gpus": [
+     {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "memory_gb": 4.0,
+      "driver": "595.99.02"
+     }
+    ],
+    "docker": {
+     "ncpu": 16,
+     "mem_gb": 15.3
+    },
+    "slurm": null
+   },
+   "resources": {
+    "wall_s": 4029.356089768,
+    "cpu_user_s": 5.892257999999999,
+    "cpu_sys_s": 0.111983,
+    "max_rss_mb": 299.109375,
+    "started_at": "2026-12-15T22:03:21.970919+00:00",
+    "ended_at": "2026-12-15T23:10:31.327006+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null
+  }
+ ],
+ "max_dcl_abs": 0.0001492090066720353,
+ "max_dcd_rel": 0.0016368595798491726,
+ "tol_cl_abs": 0.005,
+ "tol_cd_rel": 0.02,
+ "all_pass": true,
+ "complete": true,
+ "projected_wall_min_40k": 123.703,
+ "host": {
+  "machine": "unknown",
+  "host_id": "host-a",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "cpu_physical": 12,
+  "cpu_logical": 16,
+  "cpu_affinity": 16,
+  "ram_gb": 15.3,
+  "gpus": [
+   {
+    "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "memory_gb": 4.0,
+    "driver": "595.99.02"
+   }
+  ],
+  "docker": {
+   "ncpu": 16,
+   "mem_gb": 15.3
+  },
+  "slurm": null
+ },
+ "image_digest": "sha256:60e8ed755ee52ecfb496c876025cbb23b1d07dd570f350bd61257252877e06f2",
+ "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab"
+}

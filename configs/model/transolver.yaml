@@ -1,0 +1,6 @@
+# Transolver model kwargs (reference AirfRANS setup)
+n_layers: 8
+n_hidden: 256
+n_heads: 8
+slice_num: 32
+mlp_ratio: 1.0

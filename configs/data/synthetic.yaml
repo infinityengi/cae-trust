@@ -1,0 +1,7 @@
+name: synthetic
+n_train: 2000
+n_cal: 2000
+n_test: 20000
+d: 4
+shift: 0.5
+noise: 0.25

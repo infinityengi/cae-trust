@@ -1,0 +1,10 @@
+defaults:
+  - data: synthetic
+  - model: rff_ridge
+  - uq: ensemble
+  - calib: split
+  - gate: ltt
+  - _self_
+
+seed: 0
+out: results/leaderboard.jsonl

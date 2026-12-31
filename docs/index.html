@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cae-trust: trust the fast answer, or run the solver?</title>
+<meta name="description" content="Neural surrogates for simulation that send doubtful designs back to CalculiX or OpenFOAM, with measured results and failures.">
+<style>
+@font-face { font-family: Barlow; src: url(fonts/Barlow-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url(fonts/Barlow-SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url(fonts/BarlowSemiCondensed-SemiBold.ttf); font-weight: 600; font-display: swap; }
+:root { --ink: #1c2b36; --soft: #52616c; --line: #c9d3d9; --sheet: #e9eff2; --keep: #1f6f8b; --send: #d9622b; --send-text: #b1481a; --wrong: #a61c3c; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 1.125rem/1.55 Barlow, sans-serif; }
+h1, h2 { font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 0.7rem; }
+p { margin: 0 0 1rem; max-width: 66ch; }
+a { color: var(--keep); text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--send); outline-offset: 3px; }
+.wrap { max-width: 78rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+.bench { background: var(--sheet); padding: clamp(1.5rem, 4vw, 3rem) 0 2.5rem; }
+.bench p { margin-top: 1rem; font-size: 1.2rem; }
+.rig { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2rem; margin-top: 1.5rem; align-items: start; }
+.plot { background: #fff; border: 1.5px solid var(--ink); padding: 0.75rem 0.75rem 1rem; }
+.plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.plot text { font: 400 14px Barlow, sans-serif; fill: var(--soft); }
+.plot text.zone { font-weight: 600; font-size: 16px; }
+.dot { cursor: pointer; stroke: #fff; stroke-width: 1; }
+.dot.on { stroke: var(--ink); stroke-width: 2.5; }
+.handle { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; align-items: center; padding: 0.3rem 0.4rem 0; }
+#gate { display: block; width: 90.25%; margin: 0 2% 0 7.75%; accent-color: var(--ink); height: 1.75rem; }
+button { font: 600 1rem Barlow, sans-serif; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); padding: 0.4rem 0.8rem; cursor: pointer; }
+button:hover { background: var(--ink); color: #fff; }
+.key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin: 0; padding: 0.6rem 0.4rem 0; list-style: none; font-size: 1rem; }
+dl { margin: 0; }
+.tally div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1.5px solid var(--line); padding: 0.35rem 0; }
+.tally dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.part { margin-top: 1.4rem; }
+.part svg { width: 100%; height: 9.5rem; display: block; }
+.part p { font-size: 1rem; margin: 0.3rem 0 0; line-height: 1.45; }
+section { padding: clamp(2.2rem, 5vw, 4rem) 0 0; }
+figure { margin: 1.4rem 0 0; }
+figure img { max-width: 100%; height: auto; display: block; }
+figcaption { color: var(--soft); font-size: 1rem; margin-top: 0.5rem; max-width: 66ch; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+.files { padding: 0; list-style: none; margin: 1rem 0 0; }
+.files li { padding: 0.55rem 0; border-top: 1.5px solid var(--line); max-width: 46rem; }
+footer { margin-top: 4rem; padding: 1.5rem 0 2.5rem; background: var(--sheet); font-size: 1rem; }
+footer p { margin: 0; }
+@media (max-width: 40rem) { .plot { padding: 0.4rem 0.4rem 0.8rem; } .plot text { font-size: 24px; } .plot text.zone { font-size: 26px; } .plot .tick-y { display: none; } .plot .tick-x { transform: translateY(5px); } .plot .axis-x { transform: translateY(12px); } }
+@media (max-width: 60rem) { .rig, .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="bench">
+  <div class="wrap">
+    <h1>Trust the fast answer, or run the solver?</h1>
+    <p>A neural network predicts the peak stress in a steel bracket in microseconds. CalculiX needs minutes. Each mark is one bracket the network had not seen. Move the gate to choose how much doubt you accept before running the solver.</p>
+    <div class="rig">
+      <div class="plot">
+        <svg id="plot" viewBox="0 0 800 472" role="group" aria-label="Predicted doubt against actual error for 150 brackets"></svg>
+        <input id="gate" type="range" min="0" max="1000" step="1" aria-labelledby="gate-label">
+        <div class="handle">
+          <label id="gate-label" for="gate">Drag to move the gate</label>
+          <button id="reset" type="button">Use calibrated gate</button>
+        </div>
+        <ul class="key"><li>● like the training designs</li><li>▲ thinner plate</li><li>■ rotated load</li></ul>
+      </div>
+      <div>
+        <dl class="tally" aria-live="polite">
+          <div><dt>Gate at</dt><dd id="t-gate"></dd></div>
+          <div><dt style="color:var(--keep)">Kept, within 5 %</dt><dd id="t-ok"></dd></div>
+          <div><dt style="color:var(--wrong)">Kept, but wrong</dt><dd id="t-bad"></dd></div>
+          <div><dt style="color:var(--send-text)">Sent to the solver</dt><dd id="t-send"></dd></div>
+          <div><dt>Solver hours saved</dt><dd id="t-hours"></dd></div>
+        </dl>
+        <div class="part">
+          <svg id="part" viewBox="-14 -8 134 100" role="img" aria-label="Side view of the selected bracket"></svg>
+          <p id="part-text"></p>
+        </div>
+      </div>
+    </div>
+    <noscript><p>The interactive gate needs JavaScript. The figures below show the same results.</p></noscript>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>It works on familiar designs and misses thin plates</h2>
+    <p>The gate is set on 100 calibration designs. Its target is that, with 95 % confidence, at most 10 % of kept designs miss the 5 % stress limit. Over 15 runs, no design like those missed the limit, with or without the gate. The gate also sent most rotated loads to the solver.</p>
+    <p>Thin plates got through. The networks agreed on answers that were too low, and agreement is all the gate can see. The target covers designs like the calibration set, and these were not.</p>
+    <figure>
+      <img src="figures/f10-bracket-outcomes.png" width="1610" height="694" alt="Stacked bars. With the gate, 99 % of in-distribution designs are kept correctly. For thin plates 58 % are kept but wrong. For rotated loads 74 % are sent to the solver." loading="lazy">
+      <figcaption>Moving the gate by hand, as you can above, uses the test answers and voids that target. The study sets it once, on calibration designs only.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The stress behind each number</h2>
+    <p>Every label is a CalculiX solve on a mesh refined at the fillet and the hole. Peak stress still rises slightly on finer meshes, so errors are measured against the solver at this mesh, not against the exact stress.</p>
+    <figure>
+      <img src="figures/f7-bracket-stress.png" width="1287" height="494" alt="Stress on three brackets. The thin plate bends most and reaches 322 megapascals beside the hole." loading="lazy">
+      <figcaption>One design from each group, on one colour scale.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>How a design moves through it</h2>
+    <figure>
+      <img src="figures/f1-pipeline.png" width="1486" height="548" alt="A design goes to five networks, then a conformal interval, then the gate. Accepted answers are kept. Deferred designs go to the solver." loading="lazy">
+    </figure>
+  </section>
+
+  <section>
+    <h2>On airfoils, the gate refuses every network answer</h2>
+    <p>Twenty networks learned the air flow around airfoils from the AirfRANS dataset. The picture follows particles through the steady flow at the steepest of 200 test cases.</p>
+    <figure>
+      <img src="figures/flow-particles.gif" width="960" height="255" alt="Moving particles pass a thick airfoil at 14.7 degrees. The OpenFOAM and network panels look almost the same." loading="lazy">
+    </figure>
+    <p style="margin-top:1.4rem">The flow looks right, but the lift is not exact enough. The limit was a lift error of 0.02 for 95 % of accepted designs. For the gate study, fifteen of the networks formed three ensembles. They reach about 0.09, so the gate accepted none of their answers in 15 runs and saved no solver time.</p>
+    <figure>
+      <img src="figures/flow-vorticity.png" width="2072" height="553" alt="Vorticity and streamlines around the airfoil. Both panels show the separated layer and wake. The network panel has speckle at the nose." loading="lazy">
+      <figcaption>Vorticity, the local spin of the flow. The networks recover the wake. The speckle near the nose is their error.</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/flow-worst.png" width="2072" height="783" alt="Speed and pressure for a thin airfoil at 14 degrees. The network pressure is wrong under the nose and in the wake." loading="lazy">
+      <figcaption>The largest lift error among the 200 cases. The right column shows where the networks are wrong.</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/flow-pressure.png" width="2072" height="614" alt="Surface pressure from OpenFOAM and five networks for three airfoils. The curves nearly overlap except on the thin airfoil." loading="lazy">
+      <figcaption>Pressure along the surface: the median case, the worst case and the steepest case.</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/f11-airfrans-training.png" width="1712" height="596" alt="Training loss of twenty networks over 345 epochs. All fall, but end at very different levels." loading="lazy">
+      <figcaption>Training loss of all twenty networks, 98 GPU hours in total.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>A small regression passes the same gate</h2>
+    <p>If only lift matters, the flow field is not needed. A regression on speed, angle and airfoil shape, fitted on the same 368 designs, has a 95th-percentile error of 0.0034. The gate accepted 99.5 % of its test designs. This comparison was added after the network result was known, and it predicts lift and drag only.</p>
+    <figure>
+      <img src="figures/f12-airfrans-lift-error.png" width="1712" height="668" alt="Regression lift errors lie almost all inside the 0.02 band. Network errors scatter to about 0.15." loading="lazy">
+      <figcaption>Lift error on the designs of one run. A few regression errors still exceed the limit, mostly on thin airfoils at steep angles.</figcaption>
+    </figure>
+    <p>Over all 15 runs the regression sent only three different designs to the solver. OpenFOAM solved them again in 1.8 hours and matched the dataset, with lift differences below 0.001.</p>
+  </section>
+
+  <section class="pair">
+    <div>
+      <h2>Why drag fails</h2>
+      <p>Friction drag depends on how quickly the air speeds up in a very thin layer at the wall. In a sample of 40 designs, one ensemble predicts it about ten times too high. Their training rewarded correct speeds, not the correct slope at the wall. Adding that slope to the training is the next step.</p>
+    </div>
+    <figure style="margin-top:0">
+      <img src="figures/f13-airfrans-drag-split.png" width="1712" height="632" alt="Pressure drag scatters around the exact line. Friction drag lies far above it." loading="lazy">
+    </figure>
+  </section>
+
+  <section>
+    <h2>The solver behind the airfoils was checked</h2>
+    <p>Five OpenFOAM cases from the dataset were solved again. All five met tolerances fixed in advance.</p>
+    <figure>
+      <img src="figures/f9-openfoam-resolve.png" width="1651" height="540" alt="Lift and drag differences for five repeated cases, all below the tolerance lines." loading="lazy">
+    </figure>
+  </section>
+
+  <section>
+    <h2>Read, watch or run it</h2>
+    <ul class="files">
+      <li><a href="report/report.pdf">Technical report</a>: method, ablations and limits in eight pages</li>
+      <li><a href="report/slides.pdf">Slides</a>: the same story in twelve</li>
+      <li><a href="media/cae-trust.mp4">Video</a>: a silent, captioned overview of about a minute and a half</li>
+      <li><a href="https://github.com/infinityengi/cae-trust">Source code</a>: library, solver containers, tests and result files</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap"><p>Code is Apache-2.0. Barlow typeface: SIL Open Font License. Airfoil figures are made from the <a href="https://github.com/Extrality/AirfRANS">AirfRANS</a> dataset (ODbL), which is not redistributed here.</p></div></footer>
+
+<script src="site-data.js"></script>
+<script>
+(() => {
+  const S = window.STUDY, D = S.designs, NS = "http://www.w3.org/2000/svg";
+  const box = { l: 62, r: 784, t: 14, b: 408 }, X = [0.25, 40], Y = [0.0095, 30];
+  const lg = Math.log10, $ = id => document.getElementById(id);
+  const sx = v => box.l + (lg(v) - lg(X[0])) / (lg(X[1]) - lg(X[0])) * (box.r - box.l);
+  const sy = v => box.b - (lg(v) - lg(Y[0])) / (lg(Y[1]) - lg(Y[0])) * (box.b - box.t);
+  const el = (tag, at, parent, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in at) n.setAttribute(k, at[k]);
+    if (text) n.textContent = text;
+    parent.append(n);
+    return n;
+  };
+  const plot = $("plot"), eps = S.eps;
+  const bad = el("rect", { x: box.l, y: box.t, height: sy(eps) - box.t, fill: "#a61c3c", opacity: 0.09 }, plot);
+  const send = el("rect", { y: box.t, height: box.b - box.t, fill: "#d9622b", opacity: 0.1 }, plot);
+  for (const v of [0.3, 1, 3, 10, 30]) el("text", { x: sx(v), y: box.b + 20, "text-anchor": "middle", class: "tick-x" }, plot, v + " %");
+  for (const v of [0.01, 0.1, 1, 10]) el("text", { x: box.l - 8, y: sy(v) + 5, "text-anchor": "end", class: "tick-y" }, plot, v + " %");
+  el("path", { d: `M${box.l} ${box.t}V${box.b}H${box.r}`, fill: "none", stroke: "#1c2b36", "stroke-width": 1.5 }, plot);
+  el("line", { x1: box.l, x2: box.r, y1: sy(eps), y2: sy(eps), stroke: "#1c2b36", "stroke-dasharray": "6 5" }, plot);
+  el("text", { x: (box.l + box.r) / 2, y: 452, "text-anchor": "middle", class: "axis-x" }, plot, "Predicted doubt: how far the 90 % interval reaches above the prediction");
+  el("text", { x: box.l + 8, y: sy(eps) + 18 }, plot, "actual error, limit 5 %");
+  el("text", { x: box.l + 8, y: box.t + 20, class: "zone", style: "fill:#a61c3c" }, plot, "Kept, but wrong");
+  el("text", { x: box.l + 8, y: box.b - 12, class: "zone", style: "fill:#1f6f8b" }, plot, "Kept");
+  const sendText = el("text", { x: box.r - 6, y: box.b - 12, "text-anchor": "end", class: "zone", style: "fill:#b1481a" }, plot, "Sent to the solver");
+  const line = el("line", { y1: box.t, y2: box.b, stroke: "#1c2b36", "stroke-width": 3 }, plot);
+  const shape = (d, x, y) => d.kind === "in" ? `M${x - 5} ${y}a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z`
+    : d.kind === "thin" ? `M${x} ${y - 7}L${x + 6.5} ${y + 5}H${x - 6.5}Z` : `M${x - 5} ${y - 5}h10v10h-10Z`;
+  const kinds = { in: "like the training designs", thin: "thinner plate", rotated: "rotated load" };
+  const fitted = S.tau ?? X[0];
+  let gate = fitted, picked = D.find(d => d.kind === "thin" && d.err > eps && d.reach <= fitted) || D[0];
+  D.forEach(d => {
+    d.node = el("path", { d: shape(d, sx(d.reach), sy(Math.max(d.err, 0.01))), class: "dot" }, plot);
+    const pick = () => { picked = d; draw(); };
+    d.node.addEventListener("click", pick);
+    d.node.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !e.buttons) pick(); });
+  });
+  const colour = d => d.reach > gate ? "#d9622b" : d.err > eps ? "#a61c3c" : "#1f6f8b";
+  const toSlider = v => 1000 * (lg(v) - lg(X[0])) / (lg(X[1]) - lg(X[0]));
+  const fromSlider = v => 10 ** (lg(X[0]) + v / 1000 * (lg(X[1]) - lg(X[0])));
+
+  function bracket(d) {
+    const [L, H, , t, r] = d.p.map(v => v * 1000), a = d.p[6] * Math.PI / 180, svg = $("part");
+    svg.replaceChildren();
+    const g = el("g", { transform: `translate(0 ${H})scale(1 -1)` }, svg);
+    el("path", { d: `M0 0H${t}V${H - t - r}A${r} ${r} 0 0 0 ${t + r} ${H - t}H${L}V${H}H0Z`, fill: colour(d), stroke: "#1c2b36", "stroke-width": 0.8 }, g);
+    el("path", { d: `M0 -4V${H + 4}`, stroke: "#1c2b36", "stroke-width": 2.5 }, g);
+    el("path", { d: `M${L} ${H}v${-24 * Math.cos(a)}m-3 5l3 -5l3 5`, fill: "none", stroke: "#1c2b36", "stroke-width": 1.4 }, g);
+  }
+  function draw() {
+    let ok = 0, wrong = 0, saved = 0;
+    for (const d of D) {
+      d.node.setAttribute("fill", colour(d));
+      d.node.classList.toggle("on", d === picked);
+      if (d.reach <= gate) { saved += d.h; d.err > eps ? wrong++ : ok++; }
+    }
+    const x = sx(gate), n = D.length - ok - wrong;
+    line.setAttribute("x1", x); line.setAttribute("x2", x);
+    bad.setAttribute("width", x - box.l);
+    send.setAttribute("x", x); send.setAttribute("width", box.r - x);
+    sendText.style.display = box.r - x > 140 ? "" : "none";
+    $("t-gate").textContent = "+" + gate.toFixed(1) + " %";
+    $("t-ok").textContent = ok; $("t-bad").textContent = wrong; $("t-send").textContent = n;
+    $("t-hours").textContent = saved.toFixed(1) + " of " + D.reduce((a, d) => a + d.h, 0).toFixed(1);
+    $("gate").setAttribute("aria-valuetext", gate.toFixed(1) + " percent");
+    bracket(picked);
+    const p = picked, fate = p.reach > gate ? "Sent to the solver." : p.err > eps ? "Kept, but wrong." : "Kept.";
+    $("part-text").textContent = `${p.id}, ${kinds[p.kind]}, ${(p.p[3] * 1000).toFixed(1)} mm thick. Network: ${p.mu.toFixed(0)} MPa, 90 % interval ${p.lo.toFixed(0)} to ${p.hi.toFixed(0)}. CalculiX: ${p.y.toFixed(0)} MPa. ${fate}`;
+  }
+  const set = v => { gate = Math.min(X[1], Math.max(X[0], v)); $("gate").value = toSlider(gate); draw(); };
+  $("gate").addEventListener("input", e => { gate = fromSlider(+e.target.value); draw(); });
+  $("reset").addEventListener("click", () => set(fitted));
+  set(fitted);
+})();
+</script>
+</body>
+</html>

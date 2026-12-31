@@ -1,0 +1,4 @@
+name: rff_ridge
+n_features: 300
+lengthscale: 0.5
+alpha: 0.001

@@ -1,0 +1,446 @@
+{
+ "n_requested": 5,
+ "n_done": 5,
+ "n_pass": 5,
+ "rows": [
+  {
+   "name": "airFoil2D_SST_86.745_2.442_0.921_0.0_6.854",
+   "family": "naca4",
+   "aoa_deg": 2.442,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 20000,
+   "n_proc": 16,
+   "cl": 0.27052229338792994,
+   "cd": 0.007427875714486802,
+   "cl_ref": 0.27050606712242026,
+   "cd_ref": 0.007395055768108343,
+   "dcl_abs": 1.6226265509677873e-05,
+   "dcd_rel": 0.004438093154076965,
+   "pass": true,
+   "wall_s": 8138.114786963,
+   "s_per_iter": 0.3911195,
+   "final_residuals": {
+    "Ux": 2.57438e-08,
+    "Uy": 4.80772e-09,
+    "p": 2.51408e-08,
+    "omega": 3.65977e-13,
+    "k": 1.83042e-08
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:01213b5245c45ef8b49ec7770a952e816b626ef7c8aee509cac2114908ddbddb",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 5597120.273263969,
+    "aoa": 2.442,
+    "digits": [
+     0.921,
+     0.0,
+     6.854
+    ],
+    "n_iter": 20000
+   },
+   "host": {
+    "machine": "unknown",
+    "host_id": "host-a",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "cpu_physical": 12,
+    "cpu_logical": 16,
+    "cpu_affinity": 16,
+    "ram_gb": 15.3,
+    "gpus": [
+     {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "memory_gb": 4.0,
+      "driver": "595.99.02"
+     }
+    ],
+    "docker": {
+     "ncpu": 16,
+     "mem_gb": 3.6
+    },
+    "slurm": null
+   },
+   "resources": {
+    "wall_s": 8138.114786963,
+    "cpu_user_s": 3.695616,
+    "cpu_sys_s": 0.258246,
+    "max_rss_mb": 306.328125,
+    "started_at": "2026-12-16T15:42:57.072904+00:00",
+    "ended_at": "2026-12-16T17:58:35.187682+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null
+  },
+  {
+   "name": "airFoil2D_SST_73.459_-1.971_2.825_4.417_0.0_16.891",
+   "family": "naca5",
+   "aoa_deg": -1.971,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 20000,
+   "n_proc": 16,
+   "cl": 0.009748486180034608,
+   "cd": 0.009434838564536602,
+   "cl_ref": 0.009737784052987641,
+   "cd_ref": 0.009399060956804884,
+   "dcl_abs": 1.0702127046966284e-05,
+   "dcd_rel": 0.003806508745516248,
+   "pass": true,
+   "wall_s": 1385.5440843139077,
+   "s_per_iter": 0.0638425,
+   "final_residuals": {
+    "Ux": 6.27389e-08,
+    "Uy": 2.05341e-08,
+    "p": 1.2984e-09,
+    "omega": 1.25177e-12,
+    "k": 1.53623e-07
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:7384d17b409d00d603f1822f5f79c6fed15e598e006fb3dcfff95424f8f9b3ce",
+   "image_source": "sha256:01213b5245c45ef8b49ec7770a952e816b626ef7c8aee509cac2114908ddbddb",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 4739856.569873744,
+    "aoa": -1.971,
+    "digits": [
+     2.825,
+     4.417,
+     0.0,
+     16.891
+    ],
+    "n_iter": 20000
+   },
+   "host": {
+    "machine": "slurm:rcc",
+    "host_id": "host-b",
+    "os": "Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.15",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+    "cpu_physical": 96,
+    "cpu_logical": 96,
+    "cpu_affinity": 16,
+    "ram_gb": 251.0,
+    "gpus": [],
+    "docker": null,
+    "slurm": {
+     "job_id": "6641653",
+     "cpus_per_task": 16,
+     "partition": "c23ms"
+    }
+   },
+   "resources": {
+    "wall_s": 1385.5440843139077,
+    "cpu_user_s": 20828.028819000003,
+    "cpu_sys_s": 139.88412000000002,
+    "max_rss_mb": 530.25390625,
+    "started_at": "2026-12-17T14:48:38.207724+00:00",
+    "ended_at": "2026-12-17T15:11:43.751807+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null
+  },
+  {
+   "name": "airFoil2D_SST_58.57_-1.369_3.793_3.749_1.0_19.086",
+   "family": "naca5_reflex",
+   "aoa_deg": -1.369,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 20000,
+   "n_proc": 16,
+   "cl": 0.11641262263593172,
+   "cd": 0.01039783311439758,
+   "cl_ref": 0.11637226644379534,
+   "cd_ref": 0.0103604287524123,
+   "dcl_abs": 4.035619213638153e-05,
+   "dcd_rel": 0.003610310237071096,
+   "pass": true,
+   "wall_s": 1263.467506975052,
+   "s_per_iter": 0.057977999999999995,
+   "final_residuals": {
+    "Ux": 9.09174e-08,
+    "Uy": 3.48782e-08,
+    "p": 2.24104e-09,
+    "omega": 9.72121e-13,
+    "k": 1.93047e-07
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:7384d17b409d00d603f1822f5f79c6fed15e598e006fb3dcfff95424f8f9b3ce",
+   "image_source": "sha256:01213b5245c45ef8b49ec7770a952e816b626ef7c8aee509cac2114908ddbddb",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 3779161.1551682595,
+    "aoa": -1.369,
+    "digits": [
+     3.793,
+     3.749,
+     1.0,
+     19.086
+    ],
+    "n_iter": 20000
+   },
+   "host": {
+    "machine": "slurm:rcc",
+    "host_id": "host-c",
+    "os": "Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.15",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+    "cpu_physical": 96,
+    "cpu_logical": 96,
+    "cpu_affinity": 16,
+    "ram_gb": 503.0,
+    "gpus": [],
+    "docker": null,
+    "slurm": {
+     "job_id": "6642819",
+     "cpus_per_task": 16,
+     "partition": "c23ms"
+    }
+   },
+   "resources": {
+    "wall_s": 1263.467506975052,
+    "cpu_user_s": 18877.767541,
+    "cpu_sys_s": 98.701582,
+    "max_rss_mb": 536.04296875,
+    "started_at": "2026-12-17T15:10:01.438606+00:00",
+    "ended_at": "2026-12-17T15:31:04.906111+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null
+  },
+  {
+   "name": "airFoil2D_SST_47.017_-4.369_4.85_6.296_6.401",
+   "family": "naca4",
+   "aoa_deg": -4.369,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 20000,
+   "n_proc": 16,
+   "cl": 0.1773353057474804,
+   "cd": 0.00889627217474696,
+   "cl_ref": 0.17723704848748462,
+   "cd_ref": 0.008862344307630122,
+   "dcl_abs": 9.825725999579316e-05,
+   "dcd_rel": 0.0038283174224710997,
+   "pass": true,
+   "wall_s": 1319.3526191520505,
+   "s_per_iter": 0.0607275,
+   "final_residuals": {
+    "Ux": 8.27267e-09,
+    "Uy": 1.63283e-09,
+    "p": 5.85886e-10,
+    "omega": 2.98866e-14,
+    "k": 3.09861e-09
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:7384d17b409d00d603f1822f5f79c6fed15e598e006fb3dcfff95424f8f9b3ce",
+   "image_source": "sha256:01213b5245c45ef8b49ec7770a952e816b626ef7c8aee509cac2114908ddbddb",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 3033717.2619522978,
+    "aoa": -4.369,
+    "digits": [
+     4.85,
+     6.296,
+     6.401
+    ],
+    "n_iter": 20000
+   },
+   "host": {
+    "machine": "slurm:rcc",
+    "host_id": "host-d",
+    "os": "Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.15",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+    "cpu_physical": 96,
+    "cpu_logical": 96,
+    "cpu_affinity": 16,
+    "ram_gb": 251.0,
+    "gpus": [],
+    "docker": null,
+    "slurm": {
+     "job_id": "6642872",
+     "cpus_per_task": 16,
+     "partition": "c23ms"
+    }
+   },
+   "resources": {
+    "wall_s": 1319.3526191520505,
+    "cpu_user_s": 19844.365971,
+    "cpu_sys_s": 81.505654,
+    "max_rss_mb": 454.48828125,
+    "started_at": "2026-12-17T15:12:03.496842+00:00",
+    "ended_at": "2026-12-17T15:34:02.849459+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null
+  },
+  {
+   "name": "airFoil2D_SST_52.518_12.114_1.135_6.268_0.0_5.676",
+   "family": "naca5",
+   "aoa_deg": 12.114,
+   "turbulence": "SST",
+   "recipe_override": false,
+   "n_iter": 40000,
+   "n_proc": 16,
+   "cl": 1.3250636936421567,
+   "cd": 0.023727675173783987,
+   "cl_ref": 1.3246829268960483,
+   "cd_ref": 0.02374627299140808,
+   "dcl_abs": 0.00038076674610842964,
+   "dcd_rel": 0.0007831889084582325,
+   "pass": true,
+   "wall_s": 2669.3490295720985,
+   "s_per_iter": 0.063621,
+   "final_residuals": {
+    "Ux": 2.11363e-07,
+    "Uy": 5.42357e-08,
+    "p": 8.26214e-10,
+    "omega": 1.54817e-09,
+    "k": 3.14703e-07
+   },
+   "driver": "main.py",
+   "image_digest": "sha256:7384d17b409d00d603f1822f5f79c6fed15e598e006fb3dcfff95424f8f9b3ce",
+   "image_source": "sha256:01213b5245c45ef8b49ec7770a952e816b626ef7c8aee509cac2114908ddbddb",
+   "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+   "recipe": {
+    "L": 200,
+    "y_h": 2e-06,
+    "y_hd": 0.0001,
+    "x_h": 1e-05,
+    "y_exp": 1.075,
+    "x_exp": 1.025,
+    "x_expd": 1.075,
+    "compressible": false,
+    "n_proc": 16,
+    "temperature": 298.15,
+    "turbulence": "SST",
+    "reynolds": 3388662.8913629274,
+    "aoa": 12.114,
+    "digits": [
+     1.135,
+     6.268,
+     0.0,
+     5.676
+    ],
+    "n_iter": 40000
+   },
+   "host": {
+    "machine": "slurm:rcc",
+    "host_id": "host-e",
+    "os": "Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.15",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+    "cpu_physical": 96,
+    "cpu_logical": 96,
+    "cpu_affinity": 16,
+    "ram_gb": 251.0,
+    "gpus": [],
+    "docker": null,
+    "slurm": {
+     "job_id": "6640953",
+     "cpus_per_task": 16,
+     "partition": "c23ms"
+    }
+   },
+   "resources": {
+    "wall_s": 2669.3490295720985,
+    "cpu_user_s": 41112.786411,
+    "cpu_sys_s": 164.80090199999998,
+    "max_rss_mb": 522.73828125,
+    "started_at": "2026-12-17T15:20:55.099796+00:00",
+    "ended_at": "2026-12-17T16:05:24.448834+00:00",
+    "mpi_ranks": 16
+   },
+   "status": "ok",
+   "error": null
+  }
+ ],
+ "max_dcl_abs": 0.00038076674610842964,
+ "max_dcd_rel": 0.004438093154076965,
+ "tol_cl_abs": 0.005,
+ "tol_cd_rel": 0.02,
+ "all_pass": true,
+ "complete": true,
+ "projected_wall_min_40k": 42.413999999999994,
+ "host": {
+  "machine": "unknown",
+  "host_id": "host-a",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "cpu_physical": 12,
+  "cpu_logical": 16,
+  "cpu_affinity": 16,
+  "ram_gb": 15.3,
+  "gpus": [
+   {
+    "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "memory_gb": 4.0,
+    "driver": "595.99.02"
+   }
+  ],
+  "docker": {
+   "ncpu": 16,
+   "mem_gb": 3.6
+  },
+  "slurm": null
+ },
+ "image_digest": "sha256:7384d17b409d00d603f1822f5f79c6fed15e598e006fb3dcfff95424f8f9b3ce",
+ "naca_sha": "2dbf00c5ecbb8d6cef720db1e72c1fe40307eeab",
+ "n_row_files": 5,
+ "image_digests": [
+  "sha256:01213b5245c45ef8b49ec7770a952e816b626ef7c8aee509cac2114908ddbddb",
+  "sha256:7384d17b409d00d603f1822f5f79c6fed15e598e006fb3dcfff95424f8f9b3ce"
+ ]
+}

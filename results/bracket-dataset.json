@@ -1,0 +1,25 @@
+{
+  "n": 450,
+  "n_ok": 450,
+  "n_failed": 0,
+  "failed_ids": [],
+  "n_ok_per_kind": {
+    "in": 400,
+    "thin": 25,
+    "rotated": 25
+  },
+  "ccx_version": "2.21",
+  "gmsh_version": "4.12.1",
+  "image_digest": "sha256:c26cc4004fc06a47f417c5ff57a42d8b7f598adc1e60ce9708ce19fde8795349",
+  "git_sha": "a22665b4809b1fabfb42fa05786a55dfdcc77d6a",
+  "results_sha256": "68626647aed37200b79624ae560a39ed93caceef7490d3e7909d8193ceeb54af",
+  "median_wall_s": 106.94335437240079,
+  "total_wall_s": 61301.16754287109,
+  "workers": 10,
+  "mesh_frac": 3.0,
+  "refine": true,
+  "solver": "ITERATIVE CHOLESKY",
+  "timeout_s": 2700.0,
+  "complete": true,
+  "n_pending": 0
+}
